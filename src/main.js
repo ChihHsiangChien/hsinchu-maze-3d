@@ -6,6 +6,7 @@ import { Player } from './core/Player.js';
 import { Physics } from './utils/Physics.js';
 import { HUD } from './ui/HUD.js';
 import { MultiplayerManager } from './core/MultiplayerManager.js';
+import { loadGuanghuaCampus, loadCampusCollision, CAMPUS_CENTER, CAMPUS_CULL_DIST } from './core/GuanghuaCampus.js';
 
 async function init() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -61,15 +62,23 @@ async function startGame(nickname, isAdmin) {
 
     if (isAdmin) hud.updateRoadName("管理員模式");
 
-    const [roadsData, buildingsData, landmarksData] = await Promise.all([
+    const [roadsData, buildingsData, landmarksData, campusExclude, campusSegments] = await Promise.all([
         loader.loadRoads('data/roads.json'),
         loader.loadBuildings('data/buildings.json'),
-        loader.loadLandmarks('data/landmarks.json')
+        loader.loadLandmarks('data/landmarks.json'),
+        // 光華校地內 OSM 灰方塊排除清單（失敗時不過濾，遊戲照常）
+        fetch('data/campus_buildings_exclude.json').then(r => r.ok ? r.json() : null).catch(() => null),
+        loadCampusCollision('data/campus_collision.json')
     ]);
+    const excludeIndices = new Set(
+        (Array.isArray(campusExclude) ? campusExclude
+            : (campusExclude && (campusExclude.indices || campusExclude.remove)) || [])
+            .map(v => (typeof v === 'number' ? v : v && v.index)).filter(Number.isInteger));
+    if (excludeIndices.size) console.log(`🏫 Excluding ${excludeIndices.size} OSM buildings inside Guanghua campus`);
 
     physics.processRoads(roadsData);
     env.createRoads(roadsData);
-    env.createBuildings(buildingsData);
+    env.createBuildings(buildingsData, excludeIndices);
     
     const latRad = ORIGIN[1] * Math.PI / 180;
     const spawnX = (SPAWN[0] - ORIGIN[0]) * 111111 * Math.cos(latRad);
@@ -93,6 +102,23 @@ async function startGame(nickname, isAdmin) {
     const player = new Player(scene, camera, renderer.domElement, physics, hud);
     player.mesh.position.set(spawnX, 0, spawnZ);
     player.spawnX = spawnX; player.spawnZ = spawnZ;
+    player.campusSegments = campusSegments;
+
+    // 🏫 光華校園（實心外觀版）：靠近 2500m 內才載入（出生點在校門外，開場即載），
+    // 非阻擋載入，失敗不影響遊戲；距離剔除在 animate 迴圈處理。
+    let campus = null;
+    const ensureCampus = () => {
+        if (campus) return;
+        const dx = player.mesh.position.x - CAMPUS_CENTER.x;
+        const dz = player.mesh.position.z - CAMPUS_CENTER.z;
+        if (isAdmin || dx * dx + dz * dz < CAMPUS_CULL_DIST * CAMPUS_CULL_DIST) {
+            campus = loadGuanghuaCampus(scene, 'models/guanghua_campus_solid.glb');
+            window.__campus = { get group() { return campus.group; }, get state() { return campus.state; },
+                                segments: campusSegments, player, scene, camera };
+        }
+    };
+    ensureCampus();
+    if (!window.__campus) window.__campus = { group: null, state: { loaded: false }, segments: campusSegments, player, scene, camera };
 
     if (isAdmin) {
         player.mesh.visible = false;
@@ -180,6 +206,13 @@ async function startGame(nickname, isAdmin) {
                         obj.visible = distSq < CULL_DIST_SQ;
                     }
                 });
+            }
+            // 🏫 校園距離剔除（管理員恆顯示；玩家 >2500m 隱藏）＋靠近時懶載入
+            ensureCampus();
+            if (campus) {
+                const dx = player.mesh.position.x - CAMPUS_CENTER.x;
+                const dz = player.mesh.position.z - CAMPUS_CENTER.z;
+                campus.group.visible = isAdmin || (dx * dx + dz * dz < CAMPUS_CULL_DIST * CAMPUS_CULL_DIST);
             }
             lastCullingTime = now;
         }

@@ -94,4 +94,28 @@ npm run deploy
 *   效能優化：內建網路節流 (15Hz)、UI 更新防抖與自動記憶體釋放機制。
 
 ---
+
+## 光華國中校園整合（實心外觀版）
+
+出生點旁的光華國中已換成真實校園 3D 模型（方案 B：實心外觀版）：
+
+*   模型：`public/models/guanghua_campus_solid.glb`，Blender 程序化建模匯出，
+    只含校園本體（不含周邊街廓），依材質合併 mesh。建築輪廓來自
+    OpenStreetMap（© OpenStreetMap contributors, ODbL）；綜合大樓與警衛室為
+    簡老師 2014 年自製 SketchUp 模型（含照片貼圖）；樹木依教育部校園樹木
+    資訊平臺座標種植。
+*   座標：校園模型以校地中心 (24.81864, 120.97328) 為原點、1:1 公尺，
+    平移至迷宮座標約 (230, 0, -1960)，不旋轉；校門對齊出生點與
+    landmarks 的「光華國中」地標。整合程式在 `src/core/GuanghuaCampus.js`。
+*   玩法：可從校門走入校園，操場、光華園、校園地面可走；建築與圍牆
+    有碰撞（`public/data/campus_collision.json`，圓形推擠滑動），不可穿牆。
+    校地內的 OSM 灰色方塊建築以 `public/data/campus_buildings_exclude.json`
+    在程式過濾移除（不改 buildings.json 原始資料）；隨機樹不撒進校地。
+*   載入：玩家靠近校園 2500m 內才載入 GLB（非阻擋，失敗不影響遊戲），
+    超過 2500m 隱藏；管理員模式恆顯示。
+*   限制：實心版不可進教室（室內空間為遊戲簡化、與實際不同，不入此版）。
+    想進教室玩，請到《光華國中史萊姆大作戰》：
+    https://chihhsiangchien.github.io/guanghua-campus-game/
+
+---
 Map Data © OpenStreetMap contributors.

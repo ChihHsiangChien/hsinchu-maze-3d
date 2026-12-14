@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { isInCampusPolygon } from './GuanghuaCampus.js';
 
 export class Environment {
     constructor(scene) {
@@ -61,13 +62,16 @@ export class Environment {
         }
     }
 
-    createBuildings(buildingsData) {
+    createBuildings(buildingsData, excludeIndices = null) {
         // ✨ 分組處理：每 100 棟建築合併一個 Mesh
+        // excludeIndices：光華校地內的 OSM 灰方塊 index（已由真校園模型取代，
+        // 程式過濾、不改 buildings.json 原始資料，可逆）
         const CHUNK_SIZE = 100;
         for (let i = 0; i < buildingsData.length; i += CHUNK_SIZE) {
             const chunk = buildingsData.slice(i, i + CHUNK_SIZE);
             const geometries = [];
-            chunk.forEach(b => {
+            chunk.forEach((b, j) => {
+                if (excludeIndices && excludeIndices.has(i + j)) return;
                 if (!b.coords || b.coords.length < 3) return;
                 const shape = new THREE.Shape();
                 shape.moveTo(b.coords[0][0], b.coords[0][1]);
@@ -115,7 +119,8 @@ export class Environment {
             const x = centerX + (Math.random() - 0.5) * 1200;
             const z = centerZ + (Math.random() - 0.5) * 1200;
 
-            if (!physics.getCurrentRoad(x, z)) {
+            // 光華校地內不撒隨機樹（校園模型自帶依座標種植的樹）
+            if (!isInCampusPolygon(x, z) && !physics.getCurrentRoad(x, z)) {
                 dummy.position.set(x, 1.5, z);
                 dummy.scale.setScalar(0.5 + Math.random() * 1.5);
                 dummy.rotation.y = Math.random() * Math.PI;

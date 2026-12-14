@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { resolveCampusCollision, isInCampusFreeZone } from './GuanghuaCampus.js';
 
 export class Player {
     constructor(scene, camera, domElement, physics, hud) {
@@ -11,7 +12,10 @@ export class Player {
         this.walkSpeed = 55.0; 
         this.keys = { forward: false, backward: false, left: false, right: false };
 
-        this.camDistance = 25.0; 
+        this.campusSegments = []; // 光華校園碰撞線段（迷宮世界座標），由 main.js 載入後注入
+        this.campusRadius = 0.6;
+
+        this.camDistance = 25.0;
         this.fixedPitch = 0.55;  
         this.lastX = 0;
 
@@ -154,33 +158,46 @@ export class Player {
         if (input.length() > 1) input.normalize();
 
         if (input.length() > 0.05) {
-            const oldPos = this.mesh.position.clone();
             const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.mesh.quaternion);
             const side = new THREE.Vector3(1, 0, 0).applyQuaternion(this.mesh.quaternion);
-            
+
             const moveVec = new THREE.Vector3();
             moveVec.addScaledVector(forward, -input.y * this.walkSpeed * delta);
             moveVec.addScaledVector(side, input.x * this.walkSpeed * delta);
 
-            const currentRoad = this.physics.getCurrentRoad(oldPos.x, oldPos.z);
-            
-            if (!currentRoad) {
-                this.mesh.position.add(moveVec);
-                this.hud.updateRoadName(null);
-            } else {
-                const nextX = oldPos.x + moveVec.x;
-                const roadX = this.physics.getCurrentRoad(nextX, oldPos.z);
-                if (roadX) {
-                    this.mesh.position.x = nextX;
-                    this.hud.updateRoadName(roadX.name);
+            // 分小步移動（每步 ≤0.3m）：walkSpeed 55m/s 一幀可達 2.75m，
+            // 不分步會穿過校園圍牆/建築碰撞線段。
+            const steps = Math.max(1, Math.ceil(moveVec.length() / 0.3));
+            const stepVec = moveVec.clone().divideScalar(steps);
+            for (let i = 0; i < steps; i++) {
+                const oldPos = this.mesh.position.clone();
+                // 校園自由移動區不套道路約束，改由校園碰撞管制
+                // （碰撞未載入時不啟用，維持原道路邏輯）
+                const campusFree = this.campusSegments.length > 0 &&
+                    isInCampusFreeZone(oldPos.x, oldPos.z);
+                const currentRoad = campusFree
+                    ? null : this.physics.getCurrentRoad(oldPos.x, oldPos.z);
+
+                if (!currentRoad) {
+                    this.mesh.position.add(stepVec);
+                    this.hud.updateRoadName(isInCampusFreeZone(oldPos.x, oldPos.z) ? '光華國中' : null);
+                } else {
+                    const nextX = oldPos.x + stepVec.x;
+                    const roadX = this.physics.getCurrentRoad(nextX, oldPos.z);
+                    if (roadX) {
+                        this.mesh.position.x = nextX;
+                        this.hud.updateRoadName(roadX.name);
+                    }
+
+                    const nextZ = oldPos.z + stepVec.z;
+                    const roadZ = this.physics.getCurrentRoad(this.mesh.position.x, nextZ);
+                    if (roadZ) {
+                        this.mesh.position.z = nextZ;
+                        this.hud.updateRoadName(roadZ.name);
+                    }
                 }
-                
-                const nextZ = oldPos.z + moveVec.z;
-                const roadZ = this.physics.getCurrentRoad(this.mesh.position.x, nextZ);
-                if (roadZ) {
-                    this.mesh.position.z = nextZ;
-                    this.hud.updateRoadName(roadZ.name);
-                }
+                // 校園碰撞推擠（圍牆/建築外牆；校門開口可進出，校園外自動跳過）
+                resolveCampusCollision(this.mesh.position, this.campusSegments, this.campusRadius);
             }
         }
 
