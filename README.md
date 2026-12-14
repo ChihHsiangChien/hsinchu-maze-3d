@@ -107,7 +107,8 @@ npm run deploy
 *   座標：校園模型以校地中心 (24.81864, 120.97328) 為原點、1:1 公尺，
     平移至迷宮座標約 (230, 0, -1960)，不旋轉；校門對齊出生點與
     landmarks 的「光華國中」地標。整合程式在 `src/core/GuanghuaCampus.js`。
-*   玩法：可從校門走入校園，操場、光華園、校園地面可走；建築與圍牆
+*   玩法：校門伸縮門為開啟狀態（菱形格收縮在東側柵欄機旁），可從校門
+    走入校園，操場、光華園、校園地面可走；建築與圍牆
     有碰撞（`public/data/campus_collision.json`，圓形推擠滑動），不可穿牆。
     校地內的 OSM 灰色方塊建築以 `public/data/campus_buildings_exclude.json`
     在程式過濾移除（不改 buildings.json 原始資料）；隨機樹不撒進校地。
