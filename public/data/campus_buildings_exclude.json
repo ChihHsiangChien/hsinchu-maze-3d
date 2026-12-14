@@ -1,0 +1,324 @@
+{
+ "note": "OSM grey-box buildings in maze public/data/buildings.json that fall inside the Guanghua campus and must be removed when the campus GLB is integrated (avoid double buildings).",
+ "method": "buildings.json coords [x, y_data] -> world (x, z=-y_data) -> campus local (x-229.97, -1960.00-z); point-in-polygon against OSM school way 97344533 polygon (campus local coords). Remove = polygon centroid inside school polygon. Borderline = some vertices inside but centroid outside (inspect visually before removing).",
+ "total_buildings": 2383,
+ "indices": [
+  386,
+  387,
+  388,
+  403,
+  404,
+  405,
+  406,
+  407,
+  2354,
+  2355,
+  2356,
+  2357,
+  2358
+ ],
+ "remove": [
+  {
+   "index": 386,
+   "center_world_xz": [
+    334.2,
+    -1919.5
+   ],
+   "center_local_xy": [
+    104.3,
+    -40.5
+   ],
+   "height": 10,
+   "vertices": 7,
+   "vertices_inside_school": 7,
+   "matched_campus_building": "志學樓",
+   "match_distance_m": 5.1
+  },
+  {
+   "index": 387,
+   "center_world_xz": [
+    265.3,
+    -1970.8
+   ],
+   "center_local_xy": [
+    35.4,
+    10.8
+   ],
+   "height": 10,
+   "vertices": 5,
+   "vertices_inside_school": 5,
+   "matched_campus_building": "綜合大樓",
+   "match_distance_m": 5.5
+  },
+  {
+   "index": 388,
+   "center_world_xz": [
+    214.4,
+    -2024.0
+   ],
+   "center_local_xy": [
+    -15.6,
+    64.0
+   ],
+   "height": 10,
+   "vertices": 8,
+   "vertices_inside_school": 8,
+   "matched_campus_building": "信義樓",
+   "match_distance_m": 4.2
+  },
+  {
+   "index": 403,
+   "center_world_xz": [
+    171.0,
+    -2032.3
+   ],
+   "center_local_xy": [
+    -59.0,
+    72.3
+   ],
+   "height": 10,
+   "vertices": 15,
+   "vertices_inside_school": 15,
+   "matched_campus_building": "體育館",
+   "match_distance_m": 1.3
+  },
+  {
+   "index": 404,
+   "center_world_xz": [
+    144.6,
+    -1981.2
+   ],
+   "center_local_xy": [
+    -85.3,
+    21.2
+   ],
+   "height": 10,
+   "vertices": 11,
+   "vertices_inside_school": 11,
+   "matched_campus_building": "和平樓",
+   "match_distance_m": 2.4
+  },
+  {
+   "index": 405,
+   "center_world_xz": [
+    187.2,
+    -2010.1
+   ],
+   "center_local_xy": [
+    -42.8,
+    50.1
+   ],
+   "height": 10,
+   "vertices": 9,
+   "vertices_inside_school": 9,
+   "matched_campus_building": "仁愛樓",
+   "match_distance_m": 2.4
+  },
+  {
+   "index": 406,
+   "center_world_xz": [
+    222.1,
+    -1961.7
+   ],
+   "center_local_xy": [
+    -7.9,
+    1.7
+   ],
+   "height": 10,
+   "vertices": 7,
+   "vertices_inside_school": 7,
+   "matched_campus_building": "忠孝樓",
+   "match_distance_m": 10.2
+  },
+  {
+   "index": 407,
+   "center_world_xz": [
+    123.3,
+    -1974.9
+   ],
+   "center_local_xy": [
+    -106.6,
+    14.9
+   ],
+   "height": 10,
+   "vertices": 6,
+   "vertices_inside_school": 6,
+   "matched_campus_building": "悅學樓",
+   "match_distance_m": 4.3
+  },
+  {
+   "index": 2354,
+   "center_world_xz": [
+    138.5,
+    -2007.4
+   ],
+   "center_local_xy": [
+    -91.5,
+    47.4
+   ],
+   "height": 10,
+   "vertices": 6,
+   "vertices_inside_school": 6,
+   "matched_campus_building": "專科教室大樓",
+   "match_distance_m": 2.1
+  },
+  {
+   "index": 2355,
+   "center_world_xz": [
+    126.3,
+    -1999.6
+   ],
+   "center_local_xy": [
+    -103.7,
+    39.6
+   ],
+   "height": 10,
+   "vertices": 7,
+   "vertices_inside_school": 7,
+   "matched_campus_building": "廚房",
+   "match_distance_m": 1.0
+  },
+  {
+   "index": 2356,
+   "center_world_xz": [
+    157.2,
+    -1978.4
+   ],
+   "center_local_xy": [
+    -72.8,
+    18.4
+   ],
+   "height": 10,
+   "vertices": 5,
+   "vertices_inside_school": 5,
+   "matched_campus_building": "和平樓（西段）",
+   "match_distance_m": 1.1
+  },
+  {
+   "index": 2357,
+   "center_world_xz": [
+    206.7,
+    -2013.5
+   ],
+   "center_local_xy": [
+    -23.2,
+    53.5
+   ],
+   "height": 10,
+   "vertices": 5,
+   "vertices_inside_school": 5,
+   "matched_campus_building": "圖書館大樓",
+   "match_distance_m": 2.2
+  },
+  {
+   "index": 2358,
+   "center_world_xz": [
+    166.5,
+    -1940.3
+   ],
+   "center_local_xy": [
+    -63.4,
+    -19.7
+   ],
+   "height": 10,
+   "vertices": 5,
+   "vertices_inside_school": 5,
+   "matched_campus_building": "腳踏車棚（已拆除，模型未建）",
+   "match_distance_m": 4.0
+  }
+ ],
+ "school_polygon_maze_xz": [
+  [
+   278.99,
+   -1882.39
+  ],
+  [
+   282.49,
+   -1882.66
+  ],
+  [
+   305.22,
+   -1885.17
+  ],
+  [
+   314.55,
+   -1878.55
+  ],
+  [
+   366.3,
+   -1940.82
+  ],
+  [
+   375.05,
+   -1953.44
+  ],
+  [
+   264.26,
+   -2009.44
+  ],
+  [
+   257.06,
+   -2012.4
+  ],
+  [
+   231.36,
+   -2029.36
+  ],
+  [
+   202.13,
+   -2055.18
+  ],
+  [
+   199.94,
+   -2053.95
+  ],
+  [
+   190.2,
+   -2048.53
+  ],
+  [
+   182.17,
+   -2057.74
+  ],
+  [
+   148.68,
+   -2026.99
+  ],
+  [
+   113.59,
+   -1994.89
+  ],
+  [
+   99.68,
+   -1982.97
+  ],
+  [
+   141.87,
+   -1939.19
+  ],
+  [
+   153.32,
+   -1950.65
+  ],
+  [
+   185.59,
+   -1914.76
+  ],
+  [
+   211.75,
+   -1938.08
+  ],
+  [
+   224.3,
+   -1930.67
+  ],
+  [
+   231.02,
+   -1910.98
+  ],
+  [
+   274.65,
+   -1877.7
+  ]
+ ]
+}
