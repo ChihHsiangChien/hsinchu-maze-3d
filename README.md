@@ -108,13 +108,14 @@ npm run deploy
     平移至迷宮座標約 (230, 0, -1960)，不旋轉；校門對齊出生點與
     landmarks 的「光華國中」地標。整合程式在 `src/core/GuanghuaCampus.js`。
 *   玩法：校門伸縮門為開啟狀態（菱形格收縮在東側柵欄機旁），可從校門
-    走入校園，操場、光華園、校園地面可走；建築與圍牆
+    走入校園，操場、光華園、校園地面可走，忠孝樓穿堂可穿越；建築與圍牆
     有碰撞（`public/data/campus_collision.json`，圓形推擠滑動），不可穿牆。
     校地內的 OSM 灰色方塊建築以 `public/data/campus_buildings_exclude.json`
     在程式過濾移除（不改 buildings.json 原始資料）；隨機樹不撒進校地。
 *   載入：玩家靠近校園 2500m 內才載入 GLB（非阻擋，失敗不影響遊戲），
     超過 2500m 隱藏；管理員模式恆顯示。
-*   限制：實心版不可進教室（室內空間為遊戲簡化、與實際不同，不入此版）。
+*   限制：實心版不可進教室（室內空間為遊戲簡化、與實際不同，不入此版；
+    忠孝樓穿堂為實際構造，兩版都開口可穿越）。
     想進教室玩，請到《光華國中史萊姆大作戰》：
     https://chihhsiangchien.github.io/guanghua-campus-game/
 
