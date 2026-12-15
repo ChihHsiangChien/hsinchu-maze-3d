@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hsinchu 3D City Maze</title>
+    <style>#lobby-overlay{z-index:2500;color:#0fc;text-align:center;background:#000000e6;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;display:none;position:fixed;top:0;left:0}.spinner{border:5px solid #00ffcc4d;border-top-color:#0fc;border-radius:50%;width:50px;height:50px;margin-bottom:20px;animation:1s linear infinite spin}@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}#admin-panel{color:#fff;z-index:1100;pointer-events:auto;background:#000000d9;border:2px solid #f0f;border-radius:15px;flex-direction:column;width:300px;max-height:75vh;padding:15px;display:none;position:absolute;top:120px;left:20px;box-shadow:0 0 20px #f0f3}#admin-content{-webkit-overflow-scrolling:touch;flex:1;margin-top:10px;padding-right:5px;overflow-y:auto}#admin-content::-webkit-scrollbar{width:6px}#admin-content::-webkit-scrollbar-track{background:#ffffff1a}#admin-content::-webkit-scrollbar-thumb{background:#f0f;border-radius:3px}#player-list{flex-direction:column;display:flex}#admin-panel h3{color:#f0f;border-bottom:1px solid #444;margin-top:0;padding-bottom:10px}.player-item{background:#ffffff1a;border-radius:5px;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px;font-size:14px;display:flex}.admin-btn{cursor:pointer;border:none;border-radius:3px;margin-left:5px;padding:4px 8px;font-size:12px;font-weight:700}.btn-allow{color:#000;background:#0fc}.btn-reset{color:#fff;background:#f44}#login-screen{z-index:3000;color:#fff;text-align:center;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);justify-content:center;align-items:center;width:100%;height:100%;display:flex;position:fixed;top:0;left:0}.login-box{background:#00000080;border:2px solid #0fc;border-radius:30px;width:400px;max-width:90%;padding:40px;box-shadow:0 0 20px #00ffcc4d}.login-box h1{letter-spacing:3px;color:#0fc;margin-top:0}.login-box input{color:#fff;text-align:center;background:#0000004d;border:1px solid #0fc;border-radius:10px;outline:none;width:80%;margin-bottom:20px;padding:15px;font-size:18px}.login-box button{color:#000;cursor:pointer;background:#0fc;border:none;border-radius:10px;width:80%;padding:15px;font-size:20px;font-weight:700;transition:transform .2s}.login-box button:active{transform:scale(.95)}body{-webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:none;background-color:#87ceeb;width:100vw;height:100vh;margin:0;font-family:sans-serif;position:fixed;overflow:hidden}canvas{width:100%;height:100%;display:block}#hud{color:#fff;pointer-events:none;z-index:1000;text-align:center;background:#0009;border-radius:30px;width:auto;min-width:200px;padding:10px 30px;font-size:20px;position:absolute;top:20px;left:50%;transform:translate(-50%)}#compass{z-index:1000;background:#00000080;border:2px solid #fffc;border-radius:50%;width:80px;height:80px;position:absolute;top:20px;right:20px}#compass-pivot{width:100%;height:100%;transition:transform .1s ease-out;position:relative}#compass-arrow{background:#ffffff4d;width:2px;height:60px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#compass-arrow-h{background:#ffffff4d;width:60px;height:2px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.compass-label{color:#fff;text-shadow:1px 1px 2px #000;transform-origin:50%;justify-content:center;align-items:center;width:30px;height:30px;font-size:18px;font-weight:700;display:flex;position:absolute;top:50%;left:50%}#label-n{color:#f44;transform:translate(-50%,-50%)rotate(0)translateY(-32px)}#label-s{transform:translate(-50%,-50%)rotate(180deg)translateY(-32px)}#label-e{transform:translate(-50%,-50%)rotate(90deg)translateY(-32px)}#label-w{transform:translate(-50%,-50%)rotate(-90deg)translateY(-32px)}#info-btn{color:#fff;cursor:pointer;z-index:1000;background:#00000080;border:2px solid #fff;border-radius:50%;justify-content:center;align-items:center;width:45px;height:45px;font-size:24px;font-weight:700;display:flex;position:absolute;top:35px;right:110px}#info-modal{z-index:2000;color:#fff;text-align:center;background:#000000d9;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;display:none;position:fixed;top:0;left:0}.modal-content{background:#ffffff1a;border:1px solid #ffffff4d;border-radius:20px;max-width:80%;padding:30px}.instruction-grid{text-align:left;gap:40px;margin-top:20px;display:flex}.platform{border-top:2px solid #0f0;padding-top:10px}.platform h3{color:#0f0;margin-top:0}kbd{background:#444;border:1px solid #888;border-radius:4px;padding:2px 6px}.control-zone{z-index:100;touch-action:none;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:20px;width:140px;height:140px;position:absolute;bottom:30px}#rotation-zone{left:30px}#joystick-zone{right:30px}#joystick-base{background:#ffffff1a;border:2px solid #fff3;border-radius:50%;width:100px;height:100px;position:absolute;top:20px;left:20px}#joystick-knob{background:#ffffff80;border-radius:50%;width:50px;height:50px;position:absolute;top:25px;left:25px}</style>
+  <script type="module" crossorigin src="/hsinchu-maze-3d/assets/index-BiDP0Lxf.js"></script>
+</head>
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>HSINCHU 3D</h1>
+            <p>請輸入您的暱稱開始探索</p>
+            <input type="text" id="nickname-input" placeholder="您的姓名標籤" maxlength="10">
+            <br>
+            <button id="join-btn">進入新竹</button>
+            <p style="font-size: 12px; margin-top: 20px; opacity: 0.6;">( 支援手機與 PC 跨平台操作 )</p>
+        </div>
+    </div>
+
+    <div id="lobby-overlay">
+        <div class="spinner"></div>
+        <h2>已進入大廳</h2>
+        <p>管理員正在確認您的身份，請稍候...</p>
+    </div>
+
+    <div id="admin-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 10px;">
+            <h3 style="margin: 0; color: #ff00ff;">玩家管理室</h3>
+            <button id="admin-toggle-btn" style="background: none; border: 1px solid #ff00ff; color: #ff00ff; cursor: pointer; border-radius: 5px; padding: 2px 8px;">收合</button>
+        </div>
+        <div id="admin-content">
+            <div id="player-list">
+                <!-- 玩家列表由 JS 動態生成 -->
+            </div>
+        </div>
+    </div>
+
+    <div id="hud">正在取得定位...</div>
+    <div id="info-btn">i</div>
+
+    <div id="info-modal">
+        <div class="modal-content">
+            <h2>🎮 操作引導</h2>
+            <div class="instruction-grid">
+                <div class="platform">
+                    <h3>💻 電腦 (PC)</h3>
+                    <p>● <b>移動</b>：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></p>
+                    <p>● <b>旋轉</b>：滑鼠左鍵點擊畫面任何處並「拖曳」</p>
+                </div>
+                <div class="platform">
+                    <h3>📱 手機 (Touch)</h3>
+                    <p>● <b>移動</b>：右下角「移動主角」搖桿區</p>
+                    <p>● <b>旋轉</b>：左下角「旋轉視角」感應區</p>
+                </div>
+            </div>
+            <p style="margin-top: 30px; opacity: 0.6;">( 點擊任意處關閉 )</p>
+        </div>
+    </div>
+
+    <div id="compass">
+        <div id="compass-pivot">
+            <div id="compass-arrow"></div>
+            <div id="compass-arrow-h"></div>
+            <div id="label-n" class="compass-label">北</div>
+            <div id="label-s" class="compass-label">南</div>
+            <div id="label-e" class="compass-label">東</div>
+            <div id="label-w" class="compass-label">西</div>
+        </div>
+    </div>
+
+    <div id="mobile-controls" style="display: none;">
+        <div id="rotation-zone" class="control-zone"></div>
+        <div id="joystick-zone" class="control-zone">
+            <div id="joystick-base"><div id="joystick-knob"></div></div>
+        </div>
+    </div>
+
+    <script>
+        // ✨ 防止 iOS 雙擊縮放 (Double-tap to zoom)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // 防止多指縮放 (Pinch to zoom)
+        document.addEventListener('touchstart', function (event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        const infoBtn = document.getElementById('info-btn');
+        const modal = document.getElementById('info-modal');
+        infoBtn.onclick = () => modal.style.display = 'flex';
+        modal.onclick = () => modal.style.display = 'none';
+    </script>
+</body>
+</html>
